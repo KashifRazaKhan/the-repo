@@ -1,16 +1,24 @@
-name: Hello CI
+name: CI
 
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 jobs:
-  say-hello:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Print a message
-        run: echo "Hello from GitHub Actions!"
+      - name: Get the code
+        uses: actions/checkout@v4
 
-      - name: Show the machine
-        run: |
-          uname -a
-          pwd
-          ls
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest
